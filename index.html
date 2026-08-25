@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krikko - Tu conciencia financiera</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #FAFAFA;
+            --brand-dark: #2C3E50;
+            --brand-success: #2ECC71;
+            --brand-danger: #E74C3C;
+            --brand-danger-light: #FAFAFA;
+            --bg-white: #FAFAFA;
+            --text-muted: #7F8C8D;
+            --radius: 16px;
+            --shadow: 0 10px 25px -5px rgba(44, 62, 80, 0.05);
+            --transition: all 0.3s ease;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-main); color: var(--brand-dark); line-height: 1.6; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        header { background-color: rgba(245, 246, 250, 0.8); backdrop-filter: blur(12px); position: fixed; top: 0; left: 0; right: 0; z-index: 1000; border-bottom: 1px solid rgba(44, 62, 80, 0.1); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .logo { font-size: 34px; font-weight: 700; color: var(--brand-dark); display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo img { width: 86px; height: 86px; border-radius: 8px; }
+        .hero { padding: 160px 0 80px 0; background: radial-gradient(circle at top right, rgba(46, 204, 113, 0.1), transparent 45%); }
+        .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
+        .hero-badge { display: inline-block; background-color: rgba(46, 204, 113, 0.15); color: #27ae60; padding: 6px 16px; border-radius: 100px; font-weight: 600; font-size: 14px; margin-bottom: 20px; }
+        .hero h1 { font-size: 52px; font-weight: 700; line-height: 1.15; margin-bottom: 24px; }
+        .hero p { font-size: 18px; color: var(--text-muted); margin-bottom: 32px; }
+        .phone-mockup { width: 290px; height: 590px; background: #111827; border-radius: 44px; padding: 10px; box-shadow: 0 25px 50px -12px rgba(44, 62, 80, 0.25); border: 4px solid var(--brand-dark); position: relative; margin: 0 auto; }
+        .phone-screen { width: 100%; height: 100%; background: var(--bg-main); border-radius: 36px; overflow: hidden; }
+        .phone-screen img { width: 100%; height: 100%; object-fit: cover; }
+        .features { padding: 80px 0; background-color: var(--bg-white); }
+        .section-title { text-align: center; max-width: 600px; margin: 0 auto 56px auto; }
+        .section-title h2 { font-size: 36px; font-weight: 700; margin-bottom: 16px; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+        .feature-card { background-color: var(--bg-main); padding: 32px; border-radius: var(--radius); transition: var(--transition); border: 1px solid rgba(44, 62, 80, 0.05); }
+        .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: rgba(46, 204, 113, 0.3); }
+        .feature-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 24px; }
+        .icon-success { background-color: rgba(46, 204, 113, 0.15); color: var(--brand-success); }
+        .icon-danger { background-color: var(--brand-danger-light); color: var(--brand-danger); }
+        .icon-dark { background-color: rgba(44, 62, 80, 0.1); color: var(--brand-dark); }
+        .showcase { padding: 80px 0; }
+        .screenshot-slider { display: flex; gap: 24px; overflow-x: auto; padding: 20px 4px; }
+        .screenshot-item { flex: 0 0 270px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background-color: var(--bg-white); border: 1px solid rgba(44, 62, 80, 0.08); }
+        .screenshot-item img { width: 100%; height: auto; }
+        .screenshot-info { padding: 16px; text-align: center; font-weight: 600; font-size: 14px; }
+        footer { background-color: var(--brand-dark); color: #BDC3C7; padding: 48px 0; font-size: 14px; }
+        .footer-container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+        .footer-logo { color: var(--bg-white); font-weight: 700; font-size: 22px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .footer-logo img { width: 30px; height: 30px; border-radius: 6px; }
+        @media (max-width: 768px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .phone-mockup { margin-top: 32px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="screenshots/app_icon.svg" alt="Krikko Icon">
+                Krikko<span style="color: var(--brand-success);">.</span>
+            </a>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="hero-badge">Nativo en .NET MAUI 10</span>
+                <h1>Krikko, <br><span style="color: var(--brand-success);">tu conciencia financiera.</span></h1>
+                <p>Inspirado en un Pepe Grillo digital. Una interfaz reactiva de alto rendimiento que actúa como tu voz de la razón, alertándote en tiempo real para mantener tus deudas, presupuestos y ahorros bajo absoluto control.</p>
+            </div>
+            <div>
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <img src="screenshots/dashboard.png" alt="Krikko Dashboard">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Control inteligente y reactivo</h2>
+                <p>Separación de lógica pura MVVM para ofrecerte transiciones fluidas y cálculos precisos instantáneos.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon icon-success">📊</div>
+                    <h3>Dashboard en Tiempo Real</h3>
+                    <p>Visualización inmediata de tus balances del mes y tus transacciones ordenadas cronológicamente dando prioridad a lo más reciente.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-danger">⚠️</div>
+                    <h3>Alertas de Presupuesto</h3>
+                    <p>Indicadores dinámicos cosméticos que cambian de estado y color en tiempo real basándose en el porcentaje de consumo de tu dinero.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-dark">📌</div>
+                    <h3>Compromisos y Deudas</h3>
+                    <p>Módulo especializado para registrar tus obligaciones financieras recurrentes fijas o variables con categorización interactiva avanzada.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-success">🎯</div>
+                    <h3>Metas de Ahorro</h3>
+                    <p>Define tus objetivos financieros a corto y largo plazo con interfaces adaptativas limpias y unificadas para iOS y Android.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="showcase">
+        <div class="container">
+            <div class="section-title">
+                <h2>Explora la Interfaz Unificada</h2>
+                <p>Nuestra arquitectura visual garantiza la misma experiencia premium sin sacrificar el rendimiento nativo.</p>
+            </div>
+            <div class="screenshot-slider">
+                <div class="screenshot-item">
+                    <img src="screenshots/dashboard.png" alt="Dashboard Principal">
+                    <div class="screenshot-info">Dashboard</div>
+                </div>
+                <div class="screenshot-item">
+                    <img src="screenshots/presupuestos.png" alt="Control de Presupuestos">
+                    <div class="screenshot-info">Presupuestos</div>
+                </div>
+                <div class="screenshot-item">
+                    <img src="screenshots/deudas.png" alt="Módulo de Deudas">
+                    <div class="screenshot-info">Obligaciones y Deudas</div>
+                </div>
+                <div class="screenshot-item">
+                    <img src="screenshots/ahorros.png" alt="Metas de Ahorro">
+                    <div class="screenshot-info">Metas de Ahorro</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="container footer-container">
+            <a href="#" class="footer-logo">
+                <img src="screenshots/app_icon.png" alt="Krikko Icon">
+                Krikko<span style="color: var(--brand-success);">.</span>
+            </a>
+            <p>&copy; 2026 Krikko — Tu conciencia financiera. Desarrollado nativamente en C# 13 con .NET MAUI 10.</p>
+        </div>
+    </footer>
+</body>
+</html>
