@@ -4,150 +4,228 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Krikko - Tu conciencia financiera</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-main: #FAFAFA;
-            --brand-dark: #2C3E50;
-            --brand-success: #2ECC71;
-            --brand-danger: #E74C3C;
-            --brand-danger-light: #FAFAFA;
-            --bg-white: #FAFAFA;
-            --text-muted: #7F8C8D;
-            --radius: 16px;
-            --shadow: 0 10px 25px -5px rgba(44, 62, 80, 0.05);
-            --transition: all 0.3s ease;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-main); color: var(--brand-dark); line-height: 1.6; }
-        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-        header { background-color: rgba(245, 246, 250, 0.8); backdrop-filter: blur(12px); position: fixed; top: 0; left: 0; right: 0; z-index: 1000; border-bottom: 1px solid rgba(44, 62, 80, 0.1); }
-        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 80px; }
-        .logo { font-size: 34px; font-weight: 700; color: var(--brand-dark); display: flex; align-items: center; gap: 12px; text-decoration: none; }
-        .logo img { width: 86px; height: 86px; border-radius: 8px; }
-        .hero { padding: 160px 0 80px 0; background: radial-gradient(circle at top right, rgba(46, 204, 113, 0.1), transparent 45%); }
-        .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
-        .hero-badge { display: inline-block; background-color: rgba(46, 204, 113, 0.15); color: #27ae60; padding: 6px 16px; border-radius: 100px; font-weight: 600; font-size: 14px; margin-bottom: 20px; }
-        .hero h1 { font-size: 52px; font-weight: 700; line-height: 1.15; margin-bottom: 24px; }
-        .hero p { font-size: 18px; color: var(--text-muted); margin-bottom: 32px; }
-        .phone-mockup { width: 290px; height: 590px; background: #111827; border-radius: 44px; padding: 10px; box-shadow: 0 25px 50px -12px rgba(44, 62, 80, 0.25); border: 4px solid var(--brand-dark); position: relative; margin: 0 auto; }
-        .phone-screen { width: 100%; height: 100%; background: var(--bg-main); border-radius: 36px; overflow: hidden; }
-        .phone-screen img { width: 100%; height: 100%; object-fit: cover; }
-        .features { padding: 80px 0; background-color: var(--bg-white); }
-        .section-title { text-align: center; max-width: 600px; margin: 0 auto 56px auto; }
-        .section-title h2 { font-size: 36px; font-weight: 700; margin-bottom: 16px; }
-        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-        .feature-card { background-color: var(--bg-main); padding: 32px; border-radius: var(--radius); transition: var(--transition); border: 1px solid rgba(44, 62, 80, 0.05); }
-        .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: rgba(46, 204, 113, 0.3); }
-        .feature-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 24px; }
-        .icon-success { background-color: rgba(46, 204, 113, 0.15); color: var(--brand-success); }
-        .icon-danger { background-color: var(--brand-danger-light); color: var(--brand-danger); }
-        .icon-dark { background-color: rgba(44, 62, 80, 0.1); color: var(--brand-dark); }
-        .showcase { padding: 80px 0; }
-        .screenshot-slider { display: flex; gap: 24px; overflow-x: auto; padding: 20px 4px; }
-        .screenshot-item { flex: 0 0 270px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background-color: var(--bg-white); border: 1px solid rgba(44, 62, 80, 0.08); }
-        .screenshot-item img { width: 100%; height: auto; }
-        .screenshot-info { padding: 16px; text-align: center; font-weight: 600; font-size: 14px; }
-        footer { background-color: var(--brand-dark); color: #BDC3C7; padding: 48px 0; font-size: 14px; }
-        .footer-container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
-        .footer-logo { color: var(--bg-white); font-weight: 700; font-size: 22px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-        .footer-logo img { width: 30px; height: 30px; border-radius: 6px; }
-        @media (max-width: 768px) {
-            .hero-grid { grid-template-columns: 1fr; text-align: center; }
-            .phone-mockup { margin-top: 32px; }
-        }
-    </style>
+    <meta name="description" content="Krikko es una app para controlar tus ingresos, gastos, cuentas, tarjetas de crédito, deudas, presupuestos y metas de ahorro. Hecha con .NET MAUI 10.">
+    <meta name="theme-color" content="#2C3E50">
+    <meta property="og:title" content="Krikko - Tu conciencia financiera">
+    <meta property="og:description" content="Cuentas, tarjetas, deudas, presupuestos y ahorros bajo control, en un solo lugar.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="screenshots/app_icon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
     <header>
         <div class="container nav-container">
-            <a href="#" class="logo">
-                <img src="screenshots/app_icon.svg" alt="Krikko Icon">
-                Krikko<span style="color: var(--brand-success);">.</span>
+            <a href="#" class="logo" aria-label="Krikko, inicio">
+                <img src="screenshots/app_icon.svg" alt="" width="44" height="44">
+                <span>Krikko<span class="dot">.</span></span>
             </a>
+            <nav aria-label="Principal">
+                <ul>
+                    <li><a href="#funciones">Funciones</a></li>
+                    <li><a href="#confianza">Confianza</a></li>
+                    <li><a href="#capturas">Capturas</a></li>
+                    <li><a href="#tecnologia">Tecnología</a></li>
+                </ul>
+            </nav>
         </div>
     </header>
-    <section class="hero">
-        <div class="container hero-grid">
-            <div>
-                <span class="hero-badge">Nativo en .NET MAUI 10</span>
-                <h1>Krikko, <br><span style="color: var(--brand-success);">tu conciencia financiera.</span></h1>
-                <p>Inspirado en un Pepe Grillo digital. Una interfaz reactiva de alto rendimiento que actúa como tu voz de la razón, alertándote en tiempo real para mantener tus deudas, presupuestos y ahorros bajo absoluto control.</p>
-            </div>
-            <div>
-                <div class="phone-mockup">
-                    <div class="phone-screen">
-                        <img src="screenshots/dashboard.png" alt="Krikko Dashboard">
+
+    <main id="contenido">
+        <!-- ================= Hero ================= -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="hero-badge">Nativo en .NET MAUI 10</span>
+                    <h1>Krikko, <br><span class="accent">tu conciencia financiera.</span></h1>
+                    <p>Inspirado en un Pepe Grillo digital: una voz de la razón que te muestra, con claridad y sin sorpresas, cómo van tus cuentas, tarjetas, deudas, presupuestos y ahorros.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#funciones">Ver funciones</a>
+                        <a class="btn btn-secondary" href="#capturas">Ver capturas</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <img src="screenshots/dashboard.png" alt="Pantalla principal de Krikko con el balance del mes"
+                                 width="270" height="570" fetchpriority="high"
+                                 onerror="this.parentElement.classList.add('is-missing');this.remove()">
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-    <section class="features">
-        <div class="container">
-            <div class="section-title">
-                <h2>Control inteligente y reactivo</h2>
-                <p>Separación de lógica pura MVVM para ofrecerte transiciones fluidas y cálculos precisos instantáneos.</p>
+        </section>
+
+        <!-- ================= Trust strip ================= -->
+        <section class="trust" aria-label="Ventajas principales">
+            <div class="container trust-grid">
+                <div class="trust-item"><span aria-hidden="true">📱</span> Tus datos se guardan en tu dispositivo</div>
+                <div class="trust-item"><span aria-hidden="true">🧮</span> Totales separados por moneda</div>
+                <div class="trust-item"><span aria-hidden="true">🗂️</span> Archivar, no borrar: tu historial se conserva</div>
             </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon icon-success">📊</div>
-                    <h3>Dashboard en Tiempo Real</h3>
-                    <p>Visualización inmediata de tus balances del mes y tus transacciones ordenadas cronológicamente dando prioridad a lo más reciente.</p>
+        </section>
+
+        <!-- ================= Features ================= -->
+        <section class="section section-alt" id="funciones">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Todo lo que necesitas para entender tu dinero</h2>
+                    <p>Ocho módulos que trabajan juntos: lo que registras en uno se refleja, con cuidado, en los demás.</p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon icon-danger">⚠️</div>
-                    <h3>Alertas de Presupuesto</h3>
-                    <p>Indicadores dinámicos cosméticos que cambian de estado y color en tiempo real basándose en el porcentaje de consumo de tu dinero.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon icon-dark">📌</div>
-                    <h3>Compromisos y Deudas</h3>
-                    <p>Módulo especializado para registrar tus obligaciones financieras recurrentes fijas o variables con categorización interactiva avanzada.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon icon-success">🎯</div>
-                    <h3>Metas de Ahorro</h3>
-                    <p>Define tus objetivos financieros a corto y largo plazo con interfaces adaptativas limpias y unificadas para iOS y Android.</p>
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <div class="feature-icon icon-success" aria-hidden="true">📊</div>
+                        <h3>Dashboard del mes</h3>
+                        <p>El balance del mes y tus transacciones ordenadas de la más reciente a la más antigua, de un vistazo.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon icon-info" aria-hidden="true">🏦</div>
+                        <h3>Cuentas</h3>
+                        <p>Efectivo, débito, inversión, ahorros y tarjetas de crédito. Los totales se calculan por moneda, sin mezclar pesos con dólares.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon icon-warning" aria-hidden="true">💳</div>
+                        <h3>Tarjetas de crédito</h3>
+                        <p>Deuda, límite y disponible en una sola vista. Guarda tu día de corte y tu día límite de pago; la fecha se pone en rojo cuando se acerca y aún debes.</p>
+                        <span class="tag">Nuevo</span>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon icon-info" aria-hidden="true">🔁</div>
+                        <h3>Transferencias y pago de tarjeta</h3>
+                        <p>Mueve dinero entre tus cuentas o paga tu tarjeta con un toque. Un pago no cuenta como gasto, así tus reportes no se duplican.</p>
+                        <span class="tag">Nuevo</span>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon icon-dark" aria-hidden="true">📌</div>
+                        <h3>Compromisos y deudas</h3>
+                        <p>Registra préstamos, el auto o la hipoteca con su total a pagar, cuotas y frecuencia. Abona desde la cuenta que elijas y mira cuánto llevas pagado.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon icon-danger" aria-hidden="true">⚠️</div>
+                        <h3>Presupuestos por categoría</h3>
+                        <p>Define un límite mensual para cada categoría de gasto. La barra cambia de color al llegar al 80&nbsp;% y cuando te excedes. Revisa también meses anteriores.</p>
+                        <span class="tag">Nuevo</span>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon icon-success" aria-hidden="true">🎯</div>
+                        <h3>Metas de ahorro</h3>
+                        <p>Cada meta se vincula a una cuenta. Si la cancelas, el dinero regresa a tu cuenta y tu historial queda registrado.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon icon-warning" aria-hidden="true">🏷️</div>
+                        <h3>Categorías propias</h3>
+                        <p>Crea y edita tus categorías de gasto e ingreso con el icono que prefieras. Una categoría en uso está protegida contra borrados accidentales.</p>
+                        <span class="tag">Nuevo</span>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
-    <section class="showcase">
-        <div class="container">
-            <div class="section-title">
-                <h2>Explora la Interfaz Unificada</h2>
-                <p>Nuestra arquitectura visual garantiza la misma experiencia premium sin sacrificar el rendimiento nativo.</p>
+        </section>
+
+        <!-- ================= Integrity ================= -->
+        <section class="section" id="confianza">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Tus números siempre cuadran</h2>
+                    <p>Krikko está diseñado para que el dinero que ves en pantalla sea el que realmente tienes.</p>
+                </div>
+                <div class="integrity-grid">
+                    <div class="integrity-item">
+                        <h3><span aria-hidden="true">⚛️</span> Todo o nada</h3>
+                        <p>Un movimiento que toca varias cuentas, como una transferencia, se guarda en una sola operación. Si algo falla, no queda nada a medias.</p>
+                    </div>
+                    <div class="integrity-item">
+                        <h3><span aria-hidden="true">🧾</span> Saldo inicial con historia</h3>
+                        <p>Al crear una cuenta, su saldo inicial queda registrado como tal y no se cuenta como ingreso del mes.</p>
+                    </div>
+                    <div class="integrity-item">
+                        <h3><span aria-hidden="true">🗂️</span> Archivar, no borrar</h3>
+                        <p>Cuentas, deudas, metas y presupuestos se archivan en lugar de eliminarse. Tu historial se conserva.</p>
+                    </div>
+                    <div class="integrity-item">
+                        <h3><span aria-hidden="true">🔒</span> Reglas que te protegen</h3>
+                        <p>No puedes dejar una cuenta en negativo, pasar el límite de tu tarjeta ni pagar más de lo que debes.</p>
+                    </div>
+                </div>
             </div>
-            <div class="screenshot-slider">
-                <div class="screenshot-item">
-                    <img src="screenshots/dashboard.png" alt="Dashboard Principal">
-                    <div class="screenshot-info">Dashboard</div>
+        </section>
+
+        <!-- ================= Screenshots ================= -->
+        <section class="section section-alt" id="capturas">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Explora la interfaz</h2>
+                    <p>La misma experiencia en Android e iOS, con rendimiento nativo.</p>
                 </div>
-                <div class="screenshot-item">
-                    <img src="screenshots/presupuestos.png" alt="Control de Presupuestos">
-                    <div class="screenshot-info">Presupuestos</div>
+                <div class="screenshot-slider" role="region" aria-label="Capturas de pantalla" tabindex="0">
+                    <figure class="screenshot-item">
+                        <div class="screenshot-frame"><img src="screenshots/dashboard.png" alt="Dashboard principal" loading="lazy" width="270" height="570" onerror="this.parentElement.classList.add('is-missing');this.remove()"></div>
+                        <figcaption class="screenshot-info">Dashboard</figcaption>
+                    </figure>
+                    <figure class="screenshot-item">
+                        <div class="screenshot-frame"><img src="screenshots/cuentas.png" alt="Lista de cuentas con totales por moneda" loading="lazy" width="270" height="570" onerror="this.parentElement.classList.add('is-missing');this.remove()"></div>
+                        <figcaption class="screenshot-info">Cuentas y tarjetas</figcaption>
+                    </figure>
+                    <figure class="screenshot-item">
+                        <div class="screenshot-frame"><img src="screenshots/transferir.png" alt="Pantalla para transferir dinero o pagar una tarjeta" loading="lazy" width="270" height="570" onerror="this.parentElement.classList.add('is-missing');this.remove()"></div>
+                        <figcaption class="screenshot-info">Transferir y pagar tarjeta</figcaption>
+                    </figure>
+                    <figure class="screenshot-item">
+                        <div class="screenshot-frame"><img src="screenshots/deudas.png" alt="Módulo de deudas con tarjetas y préstamos" loading="lazy" width="270" height="570" onerror="this.parentElement.classList.add('is-missing');this.remove()"></div>
+                        <figcaption class="screenshot-info">Obligaciones y deudas</figcaption>
+                    </figure>
+                    <figure class="screenshot-item">
+                        <div class="screenshot-frame"><img src="screenshots/presupuestos.png" alt="Control de presupuestos por categoría" loading="lazy" width="270" height="570" onerror="this.parentElement.classList.add('is-missing');this.remove()"></div>
+                        <figcaption class="screenshot-info">Presupuestos</figcaption>
+                    </figure>
+                    <figure class="screenshot-item">
+                        <div class="screenshot-frame"><img src="screenshots/ahorros.png" alt="Metas de ahorro" loading="lazy" width="270" height="570" onerror="this.parentElement.classList.add('is-missing');this.remove()"></div>
+                        <figcaption class="screenshot-info">Metas de ahorro</figcaption>
+                    </figure>
+                    <figure class="screenshot-item">
+                        <div class="screenshot-frame"><img src="screenshots/categorias.png" alt="Gestión de categorías de gasto e ingreso" loading="lazy" width="270" height="570" onerror="this.parentElement.classList.add('is-missing');this.remove()"></div>
+                        <figcaption class="screenshot-info">Categorías</figcaption>
+                    </figure>
                 </div>
-                <div class="screenshot-item">
-                    <img src="screenshots/deudas.png" alt="Módulo de Deudas">
-                    <div class="screenshot-info">Obligaciones y Deudas</div>
+                <p class="slider-hint">Desliza para ver más</p>
+            </div>
+        </section>
+
+        <!-- ================= Tech ================= -->
+        <section class="section" id="tecnologia">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Hecho con tecnología moderna</h2>
+                    <p>Una base sólida y mantenible: lógica separada de la interfaz y organizada por funcionalidades.</p>
                 </div>
-                <div class="screenshot-item">
-                    <img src="screenshots/ahorros.png" alt="Metas de Ahorro">
-                    <div class="screenshot-info">Metas de Ahorro</div>
+                <div class="chips">
+                    <span class="chip">.NET MAUI 10</span>
+                    <span class="chip">C# 14</span>
+                    <span class="chip">SQLite</span>
+                    <span class="chip">MVVM</span>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
+
     <footer>
         <div class="container footer-container">
             <a href="#" class="footer-logo">
-                <img src="screenshots/app_icon.png" alt="Krikko Icon">
-                Krikko<span style="color: var(--brand-success);">.</span>
+                <img src="screenshots/app_icon.svg" alt="" width="32" height="32">
+                <span>Krikko<span class="dot">.</span></span>
             </a>
-            <p>&copy; 2026 Krikko — Tu conciencia financiera. Desarrollado nativamente en C# 13 con .NET MAUI 10.</p>
+            <p>&copy; 2026 Krikko — Tu conciencia financiera. Desarrollado con C# 14 y .NET MAUI 10.</p>
         </div>
     </footer>
 </body>
