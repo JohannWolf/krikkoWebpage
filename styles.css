@@ -41,6 +41,7 @@ body {
     color: var(--ink);
     line-height: 1.6;
     -webkit-font-size-adjust: 100%;
+    font-size-adjust: 100%;
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
